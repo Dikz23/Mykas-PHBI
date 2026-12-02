@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin - PHBI Kas</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <style>
+    /* Override body bg for admin */
+    body {
+      background: #0f172a;
+    }
+    .admin-shell {
+      display: grid;
+      grid-template-columns: 258px 1fr;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .admin-sidebar {
+      background: linear-gradient(180deg, #0f172a 0%, #1e1b4b 100%);
+      color: #e2e8f0;
+      padding: 1.4rem 1rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    .admin-brand {
+      padding: 0.6rem 0.75rem 1rem;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      margin-bottom: 0.6rem;
+    }
+    .admin-brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+    .admin-brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #2563eb, #38bdf8);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(37,99,235,0.4);
+    }
+    .admin-brand-text {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #fff;
+    }
+    .admin-brand-sub {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+
+    .admin-nav-section {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #475569;
+      padding: 0.6rem 0.75rem 0.3rem;
+    }
+
+    .admin-nav-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      padding: 0.68rem 0.85rem;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      transition: all 0.14s;
+    }
+    .admin-nav-btn .nav-icon {
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .admin-nav-btn span:first-child {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .admin-nav-btn:hover {
+      background: rgba(255,255,255,0.08);
+      color: #e2e8f0;
+    }
+    .admin-nav-btn.active {
+      background: rgba(37,99,235,0.3);
+      color: #93c5fd;
+    }
+    .nav-badge {
+      background: #e11d48;
+      color: #fff;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 0.1rem 0.5rem;
+      min-width: 20px;
+      text-align: center;
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .sidebar-user {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.6rem 0.75rem;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.06);
+    }
+    .sidebar-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #2563eb, #38bdf8);
+      display: grid;
+      place-items: center;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .sidebar-user-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .sidebar-user-name {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sidebar-user-role {
+      font-size: 0.7rem;
+      color: #93c5fd;
+      font-weight: 600;
+    }
+
+    /* Main Content */
+    .admin-main {
+      background: #f0f7ff;
+      min-height: 100vh;
+      min-width: 0;
+      padding: 2rem 1.75rem 2.5rem;
+      overflow-x: hidden;
+    }
+
+    .page-header {
+      margin-bottom: 1.5rem;
+    }
+    .page-header h1 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #1e3a8a;
+    }
+    .page-header p {
+      color: #64748b;
+      font-size: 0.88rem;
+      margin-top: 0.25rem;
+    }
+
+    /* Approval action buttons */
+    .btn-approve {
+      background: #dbeafe;
+      color: #1d4ed8;
+      border-color: #bfdbfe;
+    }
+    .btn-approve:hover { background: #2563eb; color: #fff; }
+    .btn-reject {
+      background: #ffe4e6;
+      color: #be123c;
+    }
+    .btn-reject:hover { background: #e11d48; color: #fff; }
+
+    .admin-sidebar-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      flex: 1;
+    }
+
+    .admin-mobile-toggle {
+      display: none;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(37, 99, 235, 0.28);
+      color: #ffffff;
+      border: 1px solid rgba(147, 197, 253, 0.35);
+      border-radius: 999px;
+      padding: 0.45rem 0.85rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    @media (max-width: 900px) {
+      .admin-shell { grid-template-columns: 1fr; }
+      .admin-sidebar {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        height: auto;
+        overflow: visible;
+        flex-direction: column;
+        padding: 0.75rem 1rem;
+      }
+      .admin-brand {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        width: 100%;
+        border-bottom: none;
+        margin-bottom: 0;
+        padding: 0;
+      }
+      .admin-mobile-toggle {
+        display: inline-flex;
+      }
+      .admin-sidebar-menu {
+        display: none;
+        position: absolute;
+        top: calc(100% + 0.35rem);
+        left: 0.75rem;
+        right: 0.75rem;
+        background: linear-gradient(180deg, #0f172a 0%, #1e1b4b 100%);
+        border: 1px solid rgba(147, 197, 253, 0.25);
+        border-radius: 16px;
+        padding: 0.75rem;
+        box-shadow: 0 20px 50px rgba(15, 23, 42, 0.45);
+        z-index: 60;
+      }
+      .admin-sidebar-menu.open {
+        display: flex;
+      }
+      .admin-nav-section {
+        padding: 0.25rem 0.5rem;
+      }
+      .admin-nav-btn {
+        width: 100%;
+        justify-content: space-between;
+        padding: 0.62rem 0.8rem;
+        font-size: 0.86rem;
+      }
+      .sidebar-footer {
+        width: 100%;
+        margin-top: 0.35rem;
+        border-top: 1px solid rgba(255,255,255,0.12);
+        padding-top: 0.65rem;
+        flex-direction: column;
+      }
+      .admin-main {
+        padding: 1.15rem 0.85rem 2rem;
+      }
+      .page-header h1 {
+        font-size: 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="admin-shell">
+
+    <!-- ======== SIDEBAR ======== -->
+    <aside class="admin-sidebar" id="adminSidebar">
+      <div class="admin-brand">
+        <div class="admin-brand-logo">
+          <div class="admin-brand-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+          </div>
+          <div>
+            <div class="admin-brand-text">PHBI Kas</div>
+            <div class="admin-brand-sub">Ruang Administrasi</div>
+          </div>
+        </div>
+        <button type="button" class="admin-mobile-toggle" id="adminMobileMenuBtn" aria-expanded="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <span id="adminMobileActiveLabel">Menu</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+
+      <div class="admin-sidebar-menu" id="adminSidebarMenu">
+        <div class="admin-nav-section">Menu</div>
+
+        <button type="button" class="admin-nav-btn active" data-section="overview">
+          <span>
+            <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            Ringkasan Sistem
+          </span>
+        </button>
+        <button type="button" class="admin-nav-btn" data-section="approvals">
+          <span>
+            <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            Persetujuan
+          </span>
+          <span class="nav-badge" id="pendingNavCount" style="display:none;">0</span>
+        </button>
+        <button type="button" class="admin-nav-btn" data-section="users">
+          <span>
+            <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            Pengguna
+          </span>
+        </button>
+        <button type="button" class="admin-nav-btn" data-section="categories">
+          <span>
+            <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+            Kategori Global
+          </span>
+        </button>
+        <button type="button" class="admin-nav-btn" data-section="transactions">
+          <span>
+            <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="17" y2="13"/><line x1="7" y1="17" x2="13" y2="17"/></svg>
+            Semua Transaksi
+          </span>
+        </button>
+
+        <div class="sidebar-footer">
+          <div class="sidebar-user">
+            <div class="sidebar-avatar" id="sidebarAvatar">A</div>
+            <div class="sidebar-user-info">
+              <div class="sidebar-user-name" id="sidebarName">Admin</div>
+              <div class="sidebar-user-role">Administrator</div>
+            </div>
+          </div>
+          <a href="/" class="btn btn-outline btn-sm btn-pill" style="background:rgba(255,255,255,0.08);color:#94a3b8;border-color:rgba(255,255,255,0.15);text-align:center;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            Halaman Utama
+          </a>
+          <button type="button" id="adminLogoutBtn" class="btn btn-danger btn-sm btn-pill" style="text-align:center;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            Keluar
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ======== MAIN CONTENT ======== -->
+    <div class="admin-main">
+
+      <!-- SECTION: OVERVIEW -->
+      <section id="sec-overview">
+        <div class="page-header">
+          <h1>Ringkasan Sistem</h1>
+          <p>Statistik keseluruhan aktivitas keuangan PHBI Kas</p>
+        </div>
+
+        <div class="grid-4 mb-2">
+          <div class="card kpi-card">
+            <div class="kpi-label">Pengguna Aktif</div>
+            <div class="kpi-value kpi-balance" id="admTotalUsers">0</div>
+          </div>
+          <div class="card" style="border-top:4px solid #d97706;">
+            <div class="kpi-label">Menunggu Persetujuan</div>
+            <div class="kpi-value" style="color:#d97706;" id="admPendingCount">0</div>
+          </div>
+          <div class="card kpi-card income-card">
+            <div class="kpi-label">Total Pemasukan (Disetujui)</div>
+            <div class="kpi-value kpi-income" id="admTotalIncome">Rp 0</div>
+          </div>
+          <div class="card kpi-card expense-card">
+            <div class="kpi-label">Total Pengeluaran (Disetujui)</div>
+            <div class="kpi-value kpi-expense" id="admTotalExpense">Rp 0</div>
+          </div>
+        </div>
+
+        <div class="grid-2 mt-3">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Grafik Arus Kas Sistem (6 Bulan)</h2>
+            </div>
+            <div class="chart-box"><canvas id="admMonthlyChart"></canvas></div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Kategori Terbesar (Disetujui)</h2>
+            </div>
+            <div class="chart-box"><canvas id="admTopCatChart"></canvas></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: APPROVALS -->
+      <section id="sec-approvals" class="hidden">
+        <div class="page-header">
+          <h1>Persetujuan Transaksi</h1>
+          <p>Tinjau setiap pengajuan transaksi dari pengguna sebelum masuk ke saldo utama</p>
+        </div>
+
+        <div class="card mb-2" style="background:#fef3c7;border-color:#fde68a;">
+          <div style="display:flex;align-items:center;gap:0.65rem;color:#92400e;font-weight:600;font-size:0.88rem;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            Transaksi yang disetujui akan langsung tampil di halaman utama pengguna dan mempengaruhi saldo. Transaksi yang ditolak tidak akan masuk ke ringkasan keuangan.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+              <h2 class="card-title">Daftar Pengajuan</h2>
+              <div class="sub-tabs">
+                <button type="button" class="sub-tab active" data-appr="pending">Menunggu (<span id="approvalPendingCount">0</span>)</button>
+                <button type="button" class="sub-tab" data-appr="approved">Disetujui</button>
+                <button type="button" class="sub-tab" data-appr="rejected">Ditolak</button>
+              </div>
+            </div>
+            <select id="approvalUserFilter" class="form-control" style="width:auto;padding:0.35rem 0.6rem;font-size:0.82rem;">
+              <option value="">Semua Pengguna</option>
+            </select>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tanggal</th>
+                  <th>Pengguna</th>
+                  <th>Kategori</th>
+                  <th>Keterangan</th>
+                  <th>Tipe</th>
+                  <th style="text-align:right;">Nominal</th>
+                  <th style="text-align:center;">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="approvalTbody">
+                <tr><td colspan="7" class="text-muted">Memuat...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: USERS -->
+      <section id="sec-users" class="hidden">
+        <div class="page-header">
+          <h1>Manajemen Pengguna</h1>
+          <p>Tambah, ubah role, aktifkan / nonaktifkan, atau hapus akun pengguna</p>
+        </div>
+
+        <div class="card mb-2">
+          <div class="card-header">
+            <h2 class="card-title">Tambah Pengguna Baru</h2>
+          </div>
+          <form id="admCreateUserForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0.75rem;align-items:end;">
+            <div>
+              <label class="form-label">Nama</label>
+              <input type="text" id="admNewName" class="form-control" required />
+            </div>
+            <div>
+              <label class="form-label">Email</label>
+              <input type="email" id="admNewEmail" class="form-control" required />
+            </div>
+            <div>
+              <label class="form-label">Password</label>
+              <input type="password" id="admNewPass" class="form-control" minlength="6" required />
+            </div>
+            <div>
+              <label class="form-label">Role</label>
+              <select id="admNewRole" class="form-control">
+                <option value="user">User</option>
+                <option value="admin">Admin</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary btn-pill">Tambah Pengguna</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Daftar Pengguna</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nama</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Status</th>
+                  <th style="text-align:right;">Transaksi</th>
+                  <th style="text-align:right;">Saldo (Disetujui)</th>
+                  <th style="text-align:right;">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="admUsersBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: CATEGORIES -->
+      <section id="sec-categories" class="hidden">
+        <div class="page-header">
+          <h1>Kelola Kategori Global</h1>
+          <p>Kategori global akan tersedia untuk semua pengguna. Pengguna juga dapat membuat kategori kustom sendiri.</p>
+        </div>
+
+        <div class="card mb-2">
+          <div class="card-header">
+            <h2 class="card-title">Tambah Kategori Global Baru</h2>
+          </div>
+          <form id="admCreateCatForm" style="display:flex;gap:0.75rem;flex-wrap:wrap;align-items:end;">
+            <div>
+              <label class="form-label">Tipe</label>
+              <select id="admCatType" class="form-control">
+                <option value="expense">Pengeluaran</option>
+                <option value="income">Pemasukan</option>
+              </select>
+            </div>
+            <div style="flex:1;min-width:200px;">
+              <label class="form-label">Nama Kategori</label>
+              <input type="text" id="admCatName" class="form-control" placeholder="Contoh: Infaq / Zakat" required />
+            </div>
+            <div>
+              <label class="form-label">Warna</label>
+              <input type="color" id="admCatColor" class="form-control" value="#2563eb" style="width:60px;padding:0.25rem;" />
+            </div>
+            <button type="submit" class="btn btn-primary btn-pill">Simpan Kategori Global</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Semua Kategori</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Kategori</th>
+                  <th>Tipe</th>
+                  <th>Cakupan</th>
+                  <th style="text-align:right;">Dipakai di Transaksi</th>
+                  <th style="text-align:right;">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="admCatsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: ALL TRANSACTIONS -->
+      <section id="sec-transactions" class="hidden">
+        <div class="page-header">
+          <h1>Monitor Semua Transaksi</h1>
+          <p>Pantau seluruh transaksi dari semua pengguna beserta statusnya</p>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;">
+              <h2 class="card-title">Daftar Transaksi</h2>
+              <div class="sub-tabs">
+                <button type="button" class="sub-tab active" data-txstatus="">Semua</button>
+                <button type="button" class="sub-tab" data-txstatus="pending">Pending</button>
+                <button type="button" class="sub-tab" data-txstatus="approved">Disetujui</button>
+                <button type="button" class="sub-tab" data-txstatus="rejected">Ditolak</button>
+              </div>
+            </div>
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+              <select id="admTxTypeFilter" class="form-control" style="width:auto;">
+                <option value="">Semua Tipe</option>
+                <option value="income">Pemasukan</option>
+                <option value="expense">Pengeluaran</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tanggal</th>
+                  <th>Pengguna</th>
+                  <th>Kategori</th>
+                  <th>Keterangan</th>
+                  <th>Tipe</th>
+                  <th>Status</th>
+                  <th style="text-align:right;">Nominal</th>
+                  <th style="text-align:center;">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="admTxBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- end admin-main -->
+  </div><!-- end admin-shell -->
+
+  <script src="/js/api.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

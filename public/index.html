@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PHBI Kas - Penyimpanan & Pengeluaran Uang</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <!-- Floating Pill Navbar (Terpisah dari Ruang Admin) -->
+  <div class="navbar-wrap">
+    <header class="navbar-pill">
+      <a href="/" class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+        </div>
+        <span>PHBI Kas</span>
+      </a>
+      <div class="nav-actions">
+        <div class="user-dropdown" id="userDropdown">
+          <button type="button" class="user-pill" id="userMenuBtn" aria-expanded="false" aria-haspopup="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span id="navUserName">Memuat...</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="user-dropdown-menu" id="userDropdownMenu" role="menu">
+            <div class="user-dropdown-header">
+              <div style="font-weight: 700; font-size: 0.85rem; color: #1e3a8a;" id="dropdownUserName">-</div>
+              <div class="user-dropdown-email" id="dropdownUserEmail">-</div>
+            </div>
+            <button type="button" id="logoutBtn" class="dropdown-item-btn" role="menuitem">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+              Keluar
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <main class="container">
+    <!-- Header & Filter Periode -->
+    <div class="card-header" style="margin-bottom: 1.15rem;">
+      <div>
+        <h1 style="font-size: 1.45rem; font-weight: 800; color: #1e3a8a;">Ringkasan Keuangan PHBI Kas</h1>
+        <p class="text-muted">Data saldo dan grafik menampilkan transaksi yang telah disetujui oleh Admin</p>
+      </div>
+      <div class="period-bar">
+        <label for="filterMonth" class="text-muted" style="font-weight: 600;">Periode:</label>
+        <input type="month" id="filterMonth" class="form-control" style="width: auto;" />
+        <button type="button" id="resetMonthBtn" class="btn btn-outline btn-sm btn-pill">Semua</button>
+      </div>
+    </div>
+
+    <!-- KPI Cards -->
+    <section class="grid-3 mb-2">
+      <div class="card kpi-card">
+        <div class="kpi-label">Total Saldo Disetujui</div>
+        <div class="kpi-value kpi-balance" id="kpiBalance">Rp 0</div>
+      </div>
+      <div class="card kpi-card income-card">
+        <div class="kpi-label">Total Pemasukan</div>
+        <div class="kpi-value kpi-income" id="kpiIncome">Rp 0</div>
+      </div>
+      <div class="card kpi-card expense-card">
+        <div class="kpi-label">Total Pengeluaran</div>
+        <div class="kpi-value kpi-expense" id="kpiExpense">Rp 0</div>
+      </div>
+    </section>
+
+    <section class="grid-main mt-3">
+      <!-- Kolom Kiri: Form Transaksi & Kategori Sendiri -->
+      <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Catat Pemasukan / Pengeluaran</h2>
+          </div>
+
+          <div class="notice-box">
+            Setiap pengajuan transaksi akan diperiksa &amp; disetujui oleh Admin terlebih dahulu sebelum masuk ke saldo utama.
+          </div>
+
+          <form id="txForm">
+            <div class="type-toggle">
+              <button type="button" class="type-btn active-income" id="btnTypeIncome">Pemasukan (+)</button>
+              <button type="button" class="type-btn" id="btnTypeExpense">Pengeluaran (-)</button>
+            </div>
+            <input type="hidden" id="txType" value="income" />
+
+            <div class="form-group">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+                <label class="form-label" for="txCategory" style="margin-bottom: 0;">Kategori</label>
+                <button type="button" id="toggleCustomCatBtn" class="btn btn-outline btn-sm btn-pill" style="padding: 0.18rem 0.6rem; font-size: 0.74rem;">
+                  + Isi Kategori Sendiri
+                </button>
+              </div>
+
+              <select id="txCategory" class="form-control"></select>
+
+              <input
+                type="text"
+                id="txCustomCategory"
+                class="form-control hidden mt-1"
+                placeholder="Ketik nama kategori baru (misal: Infaq Kegiatan)"
+                maxlength="80"
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="txAmount">Nominal (Rp)</label>
+              <input type="number" id="txAmount" class="form-control" min="1" step="100" placeholder="Contoh: 150000" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="txDate">Tanggal</label>
+              <input type="date" id="txDate" class="form-control" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="txDescription">Keterangan</label>
+              <input type="text" id="txDescription" class="form-control" placeholder="Catatan singkat (opsional)" maxlength="255" />
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-pill" style="width: 100%; padding: 0.72rem;">
+              Ajukan Transaksi
+            </button>
+          </form>
+        </div>
+
+        <!-- Kelola Kategori Kustom -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Kategori Kustom Saya</h2>
+          </div>
+          <p class="text-muted mb-2">Tambah atau hapus kategori buatan Anda sendiri.</p>
+          <form id="customCatForm" class="cat-form-row" style="margin-bottom: 0.85rem;">
+            <select id="newCatType" class="form-control" style="width: 128px;">
+              <option value="expense">Pengeluaran</option>
+              <option value="income">Pemasukan</option>
+            </select>
+            <input type="text" id="newCatName" class="form-control" style="flex: 1; min-width: 120px;" placeholder="Nama kategori..." required />
+            <button type="submit" class="btn btn-primary btn-sm btn-pill">Tambah</button>
+          </form>
+          <div id="customCatList" style="display: flex; flex-wrap: wrap; gap: 0.45rem;"></div>
+        </div>
+      </div>
+
+      <!-- Kolom Kanan: Grafik & Riwayat -->
+      <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Tren Bulanan (6 Bulan)</h2>
+            </div>
+            <div class="chart-box">
+              <canvas id="monthlyChart"></canvas>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Grafik Kategori</h2>
+              <select id="catChartType" class="form-control" style="width: auto; padding: 0.3rem 0.6rem; font-size: 0.8rem;">
+                <option value="expense">Pengeluaran</option>
+                <option value="income">Pemasukan</option>
+              </select>
+            </div>
+            <div class="chart-box">
+              <canvas id="categoryChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Riwayat Transaksi</h2>
+              <div class="sub-tabs mt-1">
+                <button type="button" class="sub-tab active" data-status="approved">Disetujui</button>
+                <button type="button" class="sub-tab" data-status="pending">
+                  Menunggu (<span id="pendingBadgeCount">0</span>)
+                </button>
+                <button type="button" class="sub-tab" data-status="rejected">Ditolak</button>
+              </div>
+            </div>
+            <div class="filter-bar">
+              <select id="filterType" class="form-control" style="width: auto; padding: 0.35rem 0.6rem; font-size: 0.82rem;">
+                <option value="">Semua Tipe</option>
+                <option value="income">Pemasukan</option>
+                <option value="expense">Pengeluaran</option>
+              </select>
+              <input type="text" id="filterSearch" class="form-control" style="width: 175px; padding: 0.35rem 0.65rem; font-size: 0.82rem;" placeholder="Cari catatan/kategori..." />
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tanggal</th>
+                  <th>Penginput</th>
+                  <th>Kategori</th>
+                  <th>Keterangan</th>
+                  <th>Tipe</th>
+                  <th>Status</th>
+                  <th style="text-align: right;">Nominal</th>
+                  <th style="text-align: right;">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="txTableBody">
+                <tr><td colspan="8" class="text-muted">Memuat data...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Edit Transaksi -->
+  <div class="modal-backdrop" id="editModal">
+    <div class="modal">
+      <div class="card-header">
+        <h3 class="card-title">Edit Transaksi</h3>
+        <button type="button" class="btn btn-outline btn-sm btn-pill" id="closeEditModal">Tutup</button>
+      </div>
+      <form id="editTxForm">
+        <input type="hidden" id="editTxId" />
+        <div class="form-group">
+          <label class="form-label" for="editTxType">Tipe</label>
+          <select id="editTxType" class="form-control">
+            <option value="income">Pemasukan</option>
+            <option value="expense">Pengeluaran</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="editTxCategory">Kategori</label>
+          <select id="editTxCategory" class="form-control"></select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="editTxAmount">Nominal (Rp)</label>
+          <input type="number" id="editTxAmount" class="form-control" min="1" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="editTxDate">Tanggal</label>
+          <input type="date" id="editTxDate" class="form-control" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="editTxDesc">Keterangan</label>
+          <input type="text" id="editTxDesc" class="form-control" maxlength="255" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-pill" style="width: 100%;">Simpan &amp; Ajukan Ulang</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>
