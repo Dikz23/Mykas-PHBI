@@ -21,19 +21,26 @@ const DEFAULT_CATEGORIES = [
 ];
 
 async function initDatabase() {
-  const bootstrapConn = await mysql.createConnection({
-    host: dbConfig.host,
-    port: dbConfig.port,
-    user: dbConfig.user,
-    password: dbConfig.password,
-  });
-
+  // Buat database jika belum ada (menyertakan SSL untuk TiDB Cloud / Aiven)
   try {
-    await bootstrapConn.query(
-      `CREATE DATABASE IF NOT EXISTS \`${dbConfig.database}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`
-    );
-  } finally {
-    await bootstrapConn.end();
+    const bootstrapConn = await mysql.createConnection({
+      host: dbConfig.host,
+      port: dbConfig.port,
+      user: dbConfig.user,
+      password: dbConfig.password,
+      ...(dbConfig.ssl && { ssl: dbConfig.ssl }),
+    });
+
+    try {
+      await bootstrapConn.query(
+        `CREATE DATABASE IF NOT EXISTS \`${dbConfig.database}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`
+      );
+    } finally {
+      await bootstrapConn.end();
+    }
+  } catch (err) {
+    // Abaikan jika database sudah dibuat manual di Cloud MySQL
+    console.warn('Bootstrap database check skipped:', err.message);
   }
 
   await pool.query(`

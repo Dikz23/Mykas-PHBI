@@ -16,6 +16,20 @@ app.use(cors());
 app.use(express.json());
 app.use(express.static(path.join(__dirname, '..', 'public')));
 
+// Pastikan DB terinisialisasi sebelum request API diproses di Vercel
+let dbInitialized = false;
+app.use('/api', async (req, res, next) => {
+  if (!dbInitialized) {
+    try {
+      await initDatabase();
+      dbInitialized = true;
+    } catch (err) {
+      console.error('Database init error:', err.message);
+    }
+  }
+  next();
+});
+
 // API Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/categories', categoryRoutes);
@@ -43,21 +57,19 @@ app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, '..', 'public', 'index.html'));
 });
 
-async function startServer() {
-  try {
-    await initDatabase();
-    console.log('MySQL database connected and initialized.');
-  } catch (err) {
-    console.error('Warning: Could not initialize MySQL database on startup:', err.message);
-    console.error('Pastikan MySQL Server (XAMPP/Laragon) sudah dijalankan dan konfigurasi .env sesuai.');
-  }
+if (!process.env.VERCEL) {
+  initDatabase()
+    .then(() => {
+      dbInitialized = true;
+      console.log('MySQL database connected and initialized.');
+    })
+    .catch((err) => {
+      console.error('Warning: Could not initialize MySQL database on startup:', err.message);
+    });
 
   app.listen(PORT, () => {
     console.log(`PHBI Kas server berjalan di http://localhost:${PORT}`);
-    console.log(`- Halaman Utama : http://localhost:${PORT}/`);
-    console.log(`- Halaman Login : http://localhost:${PORT}/login`);
-    console.log(`- Ruang Admin   : http://localhost:${PORT}/admin`);
   });
 }
 
-startServer();
+module.exports = app;

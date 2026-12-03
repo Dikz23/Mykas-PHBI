@@ -370,8 +370,8 @@ router.put('/transactions/:id/status', async (req, res) => {
         status === 'approved'
           ? 'Transaksi disetujui dan sekarang tampil di halaman utama.'
           : status === 'rejected'
-          ? 'Transaksi ditolak.'
-          : 'Status transaksi dikembalikan ke pending.',
+            ? 'Transaksi ditolak.'
+            : 'Status transaksi dikembalikan ke pending.',
     });
   } catch (err) {
     console.error('Admin update status error:', err);
