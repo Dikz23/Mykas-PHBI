@@ -4,6 +4,7 @@ let currentAdminUser = null;
 let activeApprovalTab = 'pending';
 let activeTxStatusTab = '';
 let allUsersCache = [];
+let latestAdminTransactions = [];
 
 /* ───────── Helpers ───────── */
 function statusBadge(status) {
@@ -449,6 +450,7 @@ async function loadAdminAllTransactions() {
   if (activeTxStatusTab) qs.set('status', activeTxStatusTab);
 
   const data = await apiFetch(`/api/admin/transactions?${qs.toString()}`);
+  latestAdminTransactions = data.transactions || [];
   const tbody = document.getElementById('admTxBody');
   tbody.innerHTML = '';
 
@@ -582,6 +584,24 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
 
   document.getElementById('admTxTypeFilter').addEventListener('change', loadAdminAllTransactions);
+
+  const handleAdminExport = (format) => {
+    const statusMap = {
+      '': 'Semua Status',
+      pending: 'Pending',
+      approved: 'Disetujui',
+      rejected: 'Ditolak',
+    };
+    const statusKey = activeTxStatusTab || 'semua';
+    exportTransactionsToSpreadsheet(latestAdminTransactions, {
+      format,
+      filenamePrefix: `PHBI-Kas-Admin_${statusKey}`,
+      periodLabel: 'Semua Periode',
+      statusLabel: statusMap[activeTxStatusTab] || 'Semua Status',
+    });
+  };
+  document.getElementById('admExportXlsxBtn').addEventListener('click', () => handleAdminExport('xlsx'));
+  document.getElementById('admExportCsvBtn').addEventListener('click', () => handleAdminExport('csv'));
 
   // Create user form
   document.getElementById('admCreateUserForm').addEventListener('submit', async (e) => {

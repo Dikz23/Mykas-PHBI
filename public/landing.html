@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PHBI Kas - Kelola Kas Bersama Secara Transparan</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    .landing-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .landing-nav-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .landing-nav-link:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid #bfdbfe;
+      background: var(--primary-soft);
+      color: #1e3a8a;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .mobile-nav-drawer {
+      display: none;
+      max-width: 1200px;
+      margin: 0.55rem auto 0;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(12px);
+      border: 1px solid #bfdbfe;
+      border-radius: 18px;
+      box-shadow: 0 16px 36px rgba(37, 99, 235, 0.14);
+      padding: 0.85rem;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .mobile-nav-drawer.open {
+      display: flex;
+    }
+
+    .mobile-nav-drawer .landing-nav-link {
+      display: block;
+      padding: 0.65rem 0.9rem;
+      border-radius: 12px;
+    }
+
+    .mobile-nav-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      margin-top: 0.35rem;
+      padding-top: 0.6rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Hero */
+    .hero-section {
+      padding: clamp(1rem, 2.5vw, 2rem) 0 clamp(1.75rem, 4vw, 2.75rem);
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: clamp(1.5rem, 3.5vw, 2.5rem);
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: #dbeafe;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .hero-title {
+      font-size: clamp(1.85rem, 3.3vw, 2.65rem);
+      font-weight: 800;
+      line-height: 1.18;
+      color: #1e3a8a;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 1.6rem;
+      max-width: 540px;
+    }
+
+    .hero-cta {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-media {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid #bfdbfe;
+      box-shadow: 0 24px 60px rgba(37, 99, 235, 0.16);
+      background: #ffffff;
+      animation: floatIn 0.7s ease-out both;
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 10.5;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-media-caption {
+      padding: 0.85rem 1.15rem;
+      background: rgba(255, 255, 255, 0.96);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.83rem;
+      color: #1e3a8a;
+      font-weight: 600;
+    }
+
+    @keyframes floatIn {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Section Headings */
+    .section-block {
+      padding: 2.25rem 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto 1.85rem;
+    }
+
+    .section-head h2 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: #1e3a8a;
+      margin-bottom: 0.45rem;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Photo Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .gallery-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px rgba(37, 99, 235, 0.14);
+    }
+
+    .gallery-card img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-card-body {
+      padding: 1.1rem 1.2rem;
+    }
+
+    .gallery-card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #1e3a8a;
+      margin-bottom: 0.35rem;
+    }
+
+    .gallery-card-text {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* Usage Guide / Pemberitahuan Cara Pemakaian */
+    .guide-banner {
+      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+      border: 1px solid #93c5fd;
+      border-radius: 18px;
+      padding: 1.25rem 1.4rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.9rem;
+    }
+
+    .guide-banner-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: #2563eb;
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .guide-banner h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #1e3a8a;
+      margin-bottom: 0.25rem;
+    }
+
+    .guide-banner p {
+      font-size: 0.9rem;
+      color: #1e40af;
+      line-height: 1.6;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+
+    .step-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.35rem 1.2rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #2563eb, #38bdf8);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.92rem;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
+    }
+
+    .step-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #1e3a8a;
+      margin-top: 0.2rem;
+    }
+
+    .step-card p {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* Bottom CTA */
+    .cta-box {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 2.2rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      box-shadow: 0 20px 50px rgba(37, 99, 235, 0.25);
+    }
+
+    .cta-box h2 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-bottom: 0.35rem;
+    }
+
+    .cta-box p {
+      color: #dbeafe;
+      font-size: 0.94rem;
+    }
+
+    .landing-footer {
+      text-align: center;
+      padding: 1.75rem 1rem 2.25rem;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+
+    .landing-footer a {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    /* Tablet (<= 1024px) */
+    @media (max-width: 1024px) {
+      .hero-section {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hero-desc {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .hero-cta {
+        justify-content: center;
+      }
+      .hero-media {
+        max-width: 640px;
+        margin: 0 auto;
+        width: 100%;
+      }
+      .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .steps-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    /* Mobile / Small Tablet (<= 768px) */
+    @media (max-width: 768px) {
+      .landing-nav-links {
+        display: none;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .section-block {
+        padding: 1.65rem 0;
+      }
+      .cta-box {
+        padding: 1.65rem 1.35rem;
+      }
+    }
+
+    /* Small Mobile (<= 600px) */
+    @media (max-width: 600px) {
+      .navbar-wrap {
+        top: 0.6rem;
+        padding: 0 0.75rem;
+      }
+      .navbar-pill {
+        padding: 0.5rem 0.9rem;
+      }
+      .container {
+        padding: 1.15rem 0.9rem 2rem;
+      }
+      .gallery-grid,
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+      .guide-banner {
+        flex-direction: column;
+        padding: 1.05rem;
+      }
+      .hero-media-caption {
+        flex-wrap: wrap;
+        padding: 0.75rem 0.95rem;
+        font-size: 0.78rem;
+      }
+      .cta-box {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+      }
+      .cta-actions {
+        width: 100%;
+      }
+      .cta-actions .btn {
+        flex: 1 1 100%;
+        min-height: 44px;
+      }
+    }
+
+    /* Extra Small Mobile (<= 420px) */
+    @media (max-width: 420px) {
+      .hero-cta .btn {
+        width: 100%;
+        min-height: 44px;
+      }
+      .mobile-nav-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar Pill -->
+  <div class="navbar-wrap">
+    <header class="navbar-pill">
+      <a href="/welcome" class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+        </div>
+        <span>PHBI Kas</span>
+      </a>
+      <nav class="landing-nav-links" aria-label="Navigasi Landing Page">
+        <a href="#galeri" class="landing-nav-link">Galeri</a>
+        <a href="#cara-pemakaian" class="landing-nav-link">Cara Pemakaian</a>
+        <a href="/login" class="btn btn-outline btn-sm btn-pill">Masuk</a>
+        <a href="/login?tab=register" class="btn btn-primary btn-sm btn-pill">Daftar</a>
+      </nav>
+      <button type="button" class="mobile-menu-btn" id="landingMenuBtn" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="landingMobileDrawer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </header>
+    <div class="mobile-nav-drawer" id="landingMobileDrawer" role="navigation" aria-label="Menu Mobile">
+      <a href="#galeri" class="landing-nav-link">Galeri Tampilan</a>
+      <a href="#cara-pemakaian" class="landing-nav-link">Cara Pemakaian</a>
+      <div class="mobile-nav-actions">
+        <a href="/login" class="btn btn-outline btn-pill" style="min-height: 42px;">Masuk</a>
+        <a href="/login?tab=register" class="btn btn-primary btn-pill" style="min-height: 42px;">Daftar</a>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div>
+        <div class="hero-badge">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Sistem Pencatatan Kas Bersama PHBI
+        </div>
+        <h1 class="hero-title">Kelola Pemasukan &amp; Pengeluaran Kas PHBI Lebih Rapi, Aman, dan Transparan</h1>
+        <p class="hero-desc">
+          Catat setiap donasi, infaq, dan pengeluaran kegiatan PHBI dalam satu platform bersama.
+          Setiap transaksi diverifikasi Admin terlebih dahulu, lengkap dengan grafik keuangan dan export langsung ke Spreadsheet (.xlsx / .csv).
+        </p>
+        <div class="hero-cta">
+          <a href="/login" class="btn btn-primary btn-pill" style="padding: 0.72rem 1.45rem;">
+            Masuk ke Dashboard
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a href="#cara-pemakaian" class="btn btn-outline btn-pill" style="padding: 0.72rem 1.3rem;">
+            Lihat Cara Pemakaian
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-media">
+        <img src="/images/hero-phbi-kas.svg" alt="Ilustrasi dashboard keuangan PHBI Kas" />
+        <div class="hero-media-caption">
+          <span>Ringkasan Saldo &amp; Grafik Terpadu</span>
+          <span class="badge badge-approved">Terverifikasi Admin</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galeri Foto -->
+    <section id="galeri" class="section-block">
+      <div class="section-head">
+        <h2>Tampilan &amp; Aktivitas PHBI Kas</h2>
+        <p>Dirancang agar pengurus dan anggota dapat mencatat kas harian hingga menyusun laporan spreadsheet dengan mudah.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <article class="gallery-card">
+          <img src="/images/hero-phbi-kas.svg" alt="Dashboard ringkasan saldo dan grafik kas PHBI" />
+          <div class="gallery-card-body">
+            <h3 class="gallery-card-title">1. Dashboard Ringkasan &amp; Grafik</h3>
+            <p class="gallery-card-text">
+              Pantau total saldo disetujui, tren bulanan, serta komposisi pemasukan dan pengeluaran per kategori secara visual.
+            </p>
+          </div>
+        </article>
+
+        <article class="gallery-card">
+          <img src="/images/fitur-catat.svg" alt="Pengurus mencatat transaksi pemasukan dan pengeluaran kas" />
+          <div class="gallery-card-body">
+            <h3 class="gallery-card-title">2. Pencatatan Transaksi Fleksibel</h3>
+            <p class="gallery-card-text">
+              Ajukan pemasukan maupun pengeluaran dengan kategori bawaan atau buat kategori kustom sesuai kebutuhan kegiatan PHBI.
+            </p>
+          </div>
+        </article>
+
+        <article class="gallery-card">
+          <img src="/images/fitur-laporan.svg" alt="Laporan keuangan siap diexport ke spreadsheet Excel dan Google Sheets" />
+          <div class="gallery-card-body">
+            <h3 class="gallery-card-title">3. Siap Export ke Spreadsheet</h3>
+            <p class="gallery-card-text">
+              Setelah semua data masuk dan disetujui, unduh laporan rapi dalam format Excel (.xlsx) atau CSV untuk Google Sheets.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Pemberitahuan Cara Pemakaian Website -->
+    <section id="cara-pemakaian" class="section-block">
+      <div class="section-head">
+        <h2>Pemberitahuan &amp; Cara Pemakaian Website</h2>
+        <p>Ikuti 4 langkah singkat berikut sebelum mulai menggunakan aplikasi PHBI Kas.</p>
+      </div>
+
+      <div class="guide-banner">
+        <div class="guide-banner-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        </div>
+        <div>
+          <h3>Pemberitahuan Penting Alur Persetujuan</h3>
+          <p>
+            Demi menjaga akurasi kas bersama, setiap transaksi yang Anda ajukan akan berstatus <strong>Menunggu Admin</strong> terlebih dahulu.
+            Saldo utama dan grafik keuangan hanya menghitung transaksi yang telah <strong>Disetujui oleh Admin</strong>.
+          </p>
+        </div>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3>Daftar atau Masuk</h3>
+          <p>
+            Klik tombol <strong>Masuk / Daftar</strong>. Jika belum memiliki akun, silakan daftar menggunakan nama, email, dan password Anda.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3>Input Pemasukan / Pengeluaran</h3>
+          <p>
+            Pilih tipe transaksi, tentukan kategori (atau ketik kategori baru), masukkan nominal, tanggal, dan keterangan singkat lalu kirim.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3>Tunggu Persetujuan Admin</h3>
+          <p>
+            Pantau status pengajuan di tab <strong>Menunggu</strong>. Anda tetap bisa mengedit atau menghapus pengajuan selama belum diproses.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <h3>Export ke Spreadsheet</h3>
+          <p>
+            Di bagian <strong>Riwayat Transaksi</strong>, filter periode atau status yang diinginkan lalu klik <strong>Excel (.xlsx)</strong> atau <strong>CSV</strong>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="section-block">
+      <div class="cta-box">
+        <div>
+          <h2>Siap Mengelola Kas PHBI?</h2>
+          <p>Masuk sekarang untuk mulai mencatat transaksi atau memantau laporan kas bersama.</p>
+        </div>
+        <div class="cta-actions" style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+          <a href="/login" class="btn btn-pill" style="background: #ffffff; color: #1d4ed8; padding: 0.7rem 1.4rem;">
+            Masuk Sekarang
+          </a>
+          <a href="/login?tab=register" class="btn btn-pill" style="background: rgba(255,255,255,0.16); color: #ffffff; border: 1px solid rgba(255,255,255,0.35); padding: 0.7rem 1.4rem;">
+            Buat Akun Baru
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-footer">
+    PHBI Kas &bull; Sistem Pencatatan &amp; Transparansi Keuangan Bersama &bull;
+    <a href="/login">Login Pengguna</a> &bull;
+    <a href="/admin/login">Login Admin</a>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script>
+    // Toggle menu navigasi mobile
+    const landingMenuBtn = document.getElementById('landingMenuBtn');
+    const landingMobileDrawer = document.getElementById('landingMobileDrawer');
+
+    if (landingMenuBtn && landingMobileDrawer) {
+      landingMenuBtn.addEventListener('click', () => {
+        const isOpen = landingMobileDrawer.classList.toggle('open');
+        landingMenuBtn.setAttribute('aria-expanded', String(isOpen));
+      });
+
+      landingMobileDrawer.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          landingMobileDrawer.classList.remove('open');
+          landingMenuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!landingMenuBtn.contains(e.target) && !landingMobileDrawer.contains(e.target)) {
+          landingMobileDrawer.classList.remove('open');
+          landingMenuBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+
+    // Jika pengguna sudah login, tampilkan tombol langsung ke Dashboard
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof getToken === 'function' && getToken()) {
+        const user = typeof getStoredUser === 'function' ? getStoredUser() : null;
+        const target = user && user.role === 'admin' ? '/admin' : '/';
+        document.querySelectorAll('a[href="/login"]').forEach((el) => {
+          if (el.textContent.includes('Masuk')) {
+            el.href = target;
+            el.textContent = 'Buka Dashboard';
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

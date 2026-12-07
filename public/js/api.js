@@ -46,8 +46,8 @@ async function apiFetch(url, options = {}) {
   if (res.status === 401) {
     clearSession();
     const p = window.location.pathname;
-    if (p !== '/login' && p !== '/admin/login') {
-      window.location.href = p.startsWith('/admin') ? '/admin/login' : '/login';
+    if (p !== '/login' && p !== '/admin/login' && p !== '/welcome' && p !== '/landing') {
+      window.location.href = p.startsWith('/admin') ? '/admin/login' : '/welcome';
     }
     throw new Error(data.error || 'Sesi berakhir. Silakan login kembali.');
   }
@@ -61,7 +61,7 @@ async function apiFetch(url, options = {}) {
 
 async function requireAuth(requiredRole = null) {
   const isAdminRequired = requiredRole === 'admin';
-  const loginTarget = isAdminRequired ? '/admin/login' : '/login';
+  const loginTarget = isAdminRequired ? '/admin/login' : '/welcome';
   const token = getToken();
   if (!token) {
     window.location.href = loginTarget;

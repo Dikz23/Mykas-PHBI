@@ -6,6 +6,7 @@
   <title>PHBI Kas - Penyimpanan & Pengeluaran Uang</title>
   <link rel="stylesheet" href="/css/style.css" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 </head>
 <body>
   <!-- Floating Pill Navbar (Terpisah dari Ruang Admin) -->
@@ -191,6 +192,13 @@
                 <option value="expense">Pengeluaran</option>
               </select>
               <input type="text" id="filterSearch" class="form-control" style="width: 175px; padding: 0.35rem 0.65rem; font-size: 0.82rem;" placeholder="Cari catatan/kategori..." />
+              <button type="button" id="exportXlsxBtn" class="btn btn-outline btn-sm btn-pill" title="Export ke Excel (.xlsx) untuk Spreadsheet">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
+                Excel (.xlsx)
+              </button>
+              <button type="button" id="exportCsvBtn" class="btn btn-outline btn-sm btn-pill" title="Export ke CSV untuk Google Sheets / Excel">
+                CSV
+              </button>
             </div>
           </div>
 
@@ -256,6 +264,7 @@
   </div>
 
   <script src="/js/api.js"></script>
+  <script src="/js/export.js"></script>
   <script src="/js/dashboard.js"></script>
 </body>
 </html>

@@ -1,0 +1,86 @@
+<svg viewBox="0 0 640 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi Dashboard Keuangan PHBI Kas">
+  <defs>
+    <linearGradient id="bgHero" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#dbeafe"/>
+      <stop offset="55%" stop-color="#eff6ff"/>
+      <stop offset="100%" stop-color="#e0f2fe"/>
+    </linearGradient>
+    <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1d4ed8"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#1e3a8a" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="640" height="420" fill="url(#bgHero)"/>
+  <circle cx="560" cy="70" r="90" fill="#bfdbfe" opacity="0.45"/>
+  <circle cx="80" cy="350" r="110" fill="#bae6fd" opacity="0.4"/>
+
+  <!-- Main Dashboard Window -->
+  <g filter="url(#cardShadow)">
+    <rect x="64" y="48" width="512" height="324" rx="20" fill="#ffffff" stroke="#bfdbfe" stroke-width="2"/>
+    <!-- Top bar -->
+    <rect x="64" y="48" width="512" height="44" rx="20" fill="#f8fafc"/>
+    <rect x="64" y="72" width="512" height="20" fill="#f8fafc"/>
+    <circle cx="92" cy="70" r="5" fill="#f87171"/>
+    <circle cx="110" cy="70" r="5" fill="#fbbf24"/>
+    <circle cx="128" cy="70" r="5" fill="#34d399"/>
+    <rect x="210" y="61" width="220" height="18" rx="9" fill="#eff6ff" stroke="#bfdbfe"/>
+    <text x="320" y="74" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#1e3a8a">PHBI Kas — Dashboard</text>
+  </g>
+
+  <!-- 3 KPI Cards -->
+  <g>
+    <rect x="88" y="108" width="144" height="66" rx="12" fill="#eff6ff" stroke="#bfdbfe"/>
+    <rect x="88" y="108" width="144" height="5" rx="3" fill="#2563eb"/>
+    <text x="102" y="130" font-family="Segoe UI, sans-serif" font-size="9" font-weight="700" fill="#64748b">TOTAL SALDO</text>
+    <text x="102" y="156" font-family="Segoe UI, sans-serif" font-size="16" font-weight="800" fill="#1d4ed8">Rp 18.450.000</text>
+
+    <rect x="248" y="108" width="144" height="66" rx="12" fill="#f0f9ff" stroke="#bae6fd"/>
+    <rect x="248" y="108" width="144" height="5" rx="3" fill="#0ea5e9"/>
+    <text x="262" y="130" font-family="Segoe UI, sans-serif" font-size="9" font-weight="700" fill="#64748b">PEMASUKAN</text>
+    <text x="262" y="156" font-family="Segoe UI, sans-serif" font-size="16" font-weight="800" fill="#0284c7">Rp 24.200.000</text>
+
+    <rect x="408" y="108" width="144" height="66" rx="12" fill="#fff1f2" stroke="#fecdd3"/>
+    <rect x="408" y="108" width="144" height="5" rx="3" fill="#e11d48"/>
+    <text x="422" y="130" font-family="Segoe UI, sans-serif" font-size="9" font-weight="700" fill="#64748b">PENGELUARAN</text>
+    <text x="422" y="156" font-family="Segoe UI, sans-serif" font-size="16" font-weight="800" fill="#e11d48">Rp 5.750.000</text>
+  </g>
+
+  <!-- Bar Chart Card -->
+  <g>
+    <rect x="88" y="190" width="286" height="158" rx="14" fill="#ffffff" stroke="#dbeafe"/>
+    <text x="106" y="213" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#1e3a8a">Tren Kas Bulanan</text>
+    <line x1="106" y1="322" x2="356" y2="322" stroke="#e2e8f0" stroke-width="1.5"/>
+    <!-- Bars -->
+    <rect x="120" y="264" width="16" height="58" rx="4" fill="#2563eb"/>
+    <rect x="140" y="290" width="16" height="32" rx="4" fill="#e11d48"/>
+    <rect x="176" y="248" width="16" height="74" rx="4" fill="#2563eb"/>
+    <rect x="196" y="284" width="16" height="38" rx="4" fill="#e11d48"/>
+    <rect x="232" y="236" width="16" height="86" rx="4" fill="#2563eb"/>
+    <rect x="252" y="276" width="16" height="46" rx="4" fill="#e11d48"/>
+    <rect x="288" y="226" width="16" height="96" rx="4" fill="#2563eb"/>
+    <rect x="308" y="286" width="16" height="36" rx="4" fill="#e11d48"/>
+  </g>
+
+  <!-- Donut Chart Card -->
+  <g>
+    <rect x="390" y="190" width="162" height="158" rx="14" fill="#ffffff" stroke="#dbeafe"/>
+    <text x="408" y="213" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#1e3a8a">Per Kategori</text>
+    <circle cx="471" cy="276" r="38" fill="none" stroke="#dbeafe" stroke-width="16"/>
+    <circle cx="471" cy="276" r="38" fill="none" stroke="#2563eb" stroke-width="16" stroke-dasharray="130 240" stroke-dashoffset="0"/>
+    <circle cx="471" cy="276" r="38" fill="none" stroke="#38bdf8" stroke-width="16" stroke-dasharray="65 240" stroke-dashoffset="-130"/>
+    <circle cx="471" cy="276" r="38" fill="none" stroke="#e11d48" stroke-width="16" stroke-dasharray="45 240" stroke-dashoffset="-195"/>
+  </g>
+
+  <!-- Floating Verified Pill -->
+  <g filter="url(#cardShadow)">
+    <rect x="430" y="34" width="165" height="38" rx="19" fill="url(#blueGrad)"/>
+    <circle cx="452" cy="53" r="9" fill="#ffffff" opacity="0.25"/>
+    <path d="M448 53 L451 56 L457 50" stroke="#ffffff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="468" y="57" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#ffffff">Disetujui Admin</text>
+  </g>
+</svg>

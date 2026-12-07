@@ -472,6 +472,23 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.getElementById('filterSearch').addEventListener('input', loadTransactions);
   document.getElementById('catChartType').addEventListener('change', renderCategoryChart);
 
+  const handleDashboardExport = (format) => {
+    const monthVal = document.getElementById('filterMonth').value;
+    const statusMap = {
+      approved: 'Disetujui',
+      pending: 'Menunggu Admin',
+      rejected: 'Ditolak',
+    };
+    exportTransactionsToSpreadsheet(currentTransactions, {
+      format,
+      filenamePrefix: `PHBI-Kas_${activeStatusTab}${monthVal ? `_${monthVal}` : ''}`,
+      periodLabel: monthVal || 'Semua Periode',
+      statusLabel: statusMap[activeStatusTab] || activeStatusTab,
+    });
+  };
+  document.getElementById('exportXlsxBtn').addEventListener('click', () => handleDashboardExport('xlsx'));
+  document.getElementById('exportCsvBtn').addEventListener('click', () => handleDashboardExport('csv'));
+
   document.getElementById('editTxType').addEventListener('change', (e) => {
     populateCategorySelect(document.getElementById('editTxCategory'), e.target.value);
   });
