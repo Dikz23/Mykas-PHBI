@@ -39,23 +39,27 @@
       width: 40px;
       height: 40px;
       border-radius: 999px;
-      border: 1px solid #bfdbfe;
-      background: var(--primary-soft);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: var(--neu-shadow-sm);
       color: #1e3a8a;
       cursor: pointer;
       flex-shrink: 0;
     }
 
+    .mobile-menu-btn:active {
+      box-shadow: var(--neu-shadow-in-sm);
+    }
+
     .mobile-nav-drawer {
       display: none;
       max-width: 1200px;
-      margin: 0.55rem auto 0;
-      background: rgba(255, 255, 255, 0.97);
-      backdrop-filter: blur(12px);
-      border: 1px solid #bfdbfe;
-      border-radius: 18px;
-      box-shadow: 0 16px 36px rgba(37, 99, 235, 0.14);
-      padding: 0.85rem;
+      margin: 0.65rem auto 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: 0.9rem;
       flex-direction: column;
       gap: 0.45rem;
     }
@@ -92,10 +96,11 @@
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      background: #dbeafe;
+      background: var(--surface);
       color: #1d4ed8;
-      border: 1px solid #bfdbfe;
-      padding: 0.35rem 0.9rem;
+      border: 1px solid var(--border);
+      box-shadow: var(--neu-shadow-sm);
+      padding: 0.38rem 0.95rem;
       border-radius: 999px;
       font-size: 0.8rem;
       font-weight: 700;
@@ -130,10 +135,10 @@
       position: relative;
       border-radius: 24px;
       overflow: hidden;
-      border: 1px solid #bfdbfe;
-      box-shadow: 0 24px 60px rgba(37, 99, 235, 0.16);
-      background: #ffffff;
-      animation: floatIn 0.7s ease-out both;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      background: var(--surface);
+      padding: 0.6rem;
     }
 
     .hero-media img {
@@ -142,12 +147,12 @@
       aspect-ratio: 16 / 10.5;
       object-fit: cover;
       display: block;
+      border-radius: 18px;
     }
 
     .hero-media-caption {
-      padding: 0.85rem 1.15rem;
-      background: rgba(255, 255, 255, 0.96);
-      border-top: 1px solid var(--border);
+      padding: 0.85rem 0.95rem 0.45rem;
+      background: transparent;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -155,17 +160,6 @@
       font-size: 0.83rem;
       color: #1e3a8a;
       font-weight: 600;
-    }
-
-    @keyframes floatIn {
-      from {
-        opacity: 0;
-        transform: translateY(16px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
     }
 
     /* Section Headings */
@@ -199,17 +193,18 @@
     }
 
     .gallery-card {
-      background: #ffffff;
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: 22px;
       overflow: hidden;
       box-shadow: var(--shadow);
+      padding: 0.65rem;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .gallery-card:hover {
       transform: translateY(-4px);
-      box-shadow: 0 18px 40px rgba(37, 99, 235, 0.14);
+      box-shadow: 10px 10px 22px rgba(163, 182, 209, 0.65), -10px -10px 22px rgba(255, 255, 255, 0.96);
     }
 
     .gallery-card img {
@@ -218,6 +213,7 @@
       aspect-ratio: 16 / 10;
       object-fit: cover;
       display: block;
+      border-radius: 16px;
     }
 
     .gallery-card-body {
@@ -239,9 +235,10 @@
 
     /* Usage Guide / Pemberitahuan Cara Pemakaian */
     .guide-banner {
-      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
-      border: 1px solid #93c5fd;
-      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      box-shadow: var(--neu-shadow-in);
+      border-radius: 20px;
       padding: 1.25rem 1.4rem;
       margin-bottom: 1.5rem;
       display: flex;
@@ -250,11 +247,12 @@
     }
 
     .guide-banner-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: #2563eb;
-      color: #ffffff;
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: var(--surface);
+      box-shadow: var(--neu-shadow-sm);
+      color: #2563eb;
       display: grid;
       place-items: center;
       flex-shrink: 0;
@@ -280,9 +278,9 @@
     }
 
     .step-card {
-      background: #ffffff;
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: 22px;
       padding: 1.35rem 1.2rem;
       box-shadow: var(--shadow);
       display: flex;
@@ -320,14 +318,14 @@
     .cta-box {
       background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
       color: #ffffff;
-      border-radius: 22px;
+      border-radius: 24px;
       padding: 2.2rem 2rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 1.5rem;
       flex-wrap: wrap;
-      box-shadow: 0 20px 50px rgba(37, 99, 235, 0.25);
+      box-shadow: 10px 10px 24px rgba(37, 99, 235, 0.28), -8px -8px 20px rgba(255, 255, 255, 0.85);
     }
 
     .cta-box h2 {
@@ -632,6 +630,8 @@
     <a href="/admin/login">Login Admin</a>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="/js/api.js"></script>
   <script>
     // Toggle menu navigasi mobile
@@ -670,6 +670,118 @@
             el.textContent = 'Buka Dashboard';
           }
         });
+      }
+
+      // Animasi GSAP + ScrollTrigger
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (typeof gsap !== 'undefined' && !reduceMotion) {
+        if (typeof ScrollTrigger !== 'undefined') {
+          gsap.registerPlugin(ScrollTrigger);
+        }
+
+        // Navbar entrance
+        gsap.from('.navbar-pill', {
+          y: -20,
+          opacity: 0,
+          duration: 0.65,
+          ease: 'power3.out',
+          clearProps: 'transform',
+        });
+
+        // Hero timeline
+        const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+        heroTl
+          .from('.hero-badge', { y: 18, opacity: 0, duration: 0.55 })
+          .from('.hero-title', { y: 24, opacity: 0, duration: 0.65 }, '-=0.32')
+          .from('.hero-desc', { y: 20, opacity: 0, duration: 0.55 }, '-=0.38')
+          .from('.hero-cta .btn', { y: 16, opacity: 0, duration: 0.45, stagger: 0.1, clearProps: 'transform' }, '-=0.3')
+          .from('.hero-media', { y: 26, scale: 0.96, opacity: 0, duration: 0.75 }, '-=0.55');
+
+        // Efek mengambang halus pada kartu hero
+        gsap.to('.hero-media', {
+          y: -7,
+          duration: 2.8,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut',
+          delay: 0.9,
+        });
+
+        if (typeof ScrollTrigger !== 'undefined') {
+          // Judul tiap section
+          gsap.utils.toArray('.section-head').forEach((head) => {
+            gsap.from(head, {
+              y: 24,
+              opacity: 0,
+              duration: 0.65,
+              ease: 'power2.out',
+              scrollTrigger: {
+                trigger: head,
+                start: 'top 86%',
+                once: true,
+              },
+            });
+          });
+
+          // Kartu galeri foto
+          gsap.from('.gallery-card', {
+            y: 30,
+            opacity: 0,
+            duration: 0.65,
+            stagger: 0.14,
+            ease: 'power3.out',
+            clearProps: 'transform',
+            scrollTrigger: {
+              trigger: '.gallery-grid',
+              start: 'top 84%',
+              once: true,
+            },
+          });
+
+          // Banner pemberitahuan
+          gsap.from('.guide-banner', {
+            y: 22,
+            opacity: 0,
+            duration: 0.6,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: '.guide-banner',
+              start: 'top 86%',
+              once: true,
+            },
+          });
+
+          // 4 langkah cara pemakaian
+          gsap.from('.step-card', {
+            y: 28,
+            scale: 0.96,
+            opacity: 0,
+            duration: 0.55,
+            stagger: 0.12,
+            ease: 'back.out(1.4)',
+            clearProps: 'transform',
+            scrollTrigger: {
+              trigger: '.steps-grid',
+              start: 'top 85%',
+              once: true,
+            },
+          });
+
+          // Bottom CTA
+          gsap.from('.cta-box', {
+            y: 26,
+            scale: 0.98,
+            opacity: 0,
+            duration: 0.7,
+            ease: 'power3.out',
+            clearProps: 'transform',
+            scrollTrigger: {
+              trigger: '.cta-box',
+              start: 'top 88%',
+              once: true,
+            },
+          });
+        }
       }
     });
   </script>

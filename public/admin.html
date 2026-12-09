@@ -10,7 +10,7 @@
   <style>
     /* Override body bg for admin */
     body {
-      background: #0f172a;
+      background: var(--bg);
     }
     .admin-shell {
       display: grid;
@@ -20,16 +20,17 @@
 
     /* Sidebar */
     .admin-sidebar {
-      background: linear-gradient(180deg, #0f172a 0%, #1e1b4b 100%);
+      background: #17233b;
       color: #e2e8f0;
       padding: 1.4rem 1rem 1.4rem;
       display: flex;
       flex-direction: column;
-      gap: 0.4rem;
+      gap: 0.45rem;
       position: sticky;
       top: 0;
       height: 100vh;
       overflow-y: auto;
+      box-shadow: 6px 0 22px rgba(15, 23, 42, 0.16);
     }
 
     .admin-brand {
@@ -102,11 +103,13 @@
       gap: 0.6rem;
     }
     .admin-nav-btn:hover {
-      background: rgba(255,255,255,0.08);
+      background: #1c2b48;
+      box-shadow: 4px 4px 10px rgba(8, 14, 26, 0.55), -3px -3px 8px rgba(42, 62, 102, 0.35);
       color: #e2e8f0;
     }
     .admin-nav-btn.active {
-      background: rgba(37,99,235,0.3);
+      background: #17233b;
+      box-shadow: inset 4px 4px 8px rgba(8, 14, 26, 0.65), inset -3px -3px 7px rgba(42, 62, 102, 0.35);
       color: #93c5fd;
     }
     .nav-badge {
@@ -132,9 +135,10 @@
       display: flex;
       align-items: center;
       gap: 0.6rem;
-      padding: 0.6rem 0.75rem;
-      border-radius: 10px;
-      background: rgba(255,255,255,0.06);
+      padding: 0.65rem 0.75rem;
+      border-radius: 14px;
+      background: #17233b;
+      box-shadow: inset 3px 3px 7px rgba(8, 14, 26, 0.6), inset -3px -3px 6px rgba(42, 62, 102, 0.3);
     }
     .sidebar-avatar {
       width: 32px;
@@ -168,7 +172,7 @@
 
     /* Main Content */
     .admin-main {
-      background: #f0f7ff;
+      background: var(--bg);
       min-height: 100vh;
       min-width: 0;
       padding: 2rem 1.75rem 2.5rem;
